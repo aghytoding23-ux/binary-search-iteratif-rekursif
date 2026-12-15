@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Search Iteratif vs Rekursif - Destinasi Wisata Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Binary Search Iteratif vs Rekursif</h1>
+    <p>Pencarian destinasi wisata Indonesia berdasarkan rating &middot; Tugas Besar Analisis Kompleksitas Algoritma</p>
+  </header>
+
+  <main>
+    <!-- 1. DATASET -->
+    <section class="card">
+      <h2>1. Dataset</h2>
+      <p>Unggah file <code>tourism_with_id.csv</code> dari Kaggle (Indonesia Tourism Destination).
+         Tanpa file, aplikasi memakai data sintetis.</p>
+      <input type="file" id="fileCsv" accept=".csv">
+      <p id="infoData" class="info">Memakai data sintetis.</p>
+    </section>
+
+    <!-- 2. DEMO PENCARIAN -->
+    <section class="card">
+      <h2>2. Cari Destinasi Berdasarkan Rating</h2>
+      <div class="row">
+        <label>Rating dicari
+          <input type="number" id="ratingCari" value="4.5" min="0" max="5" step="0.1">
+        </label>
+        <label>Metode
+          <select id="metodeCari">
+            <option value="iteratif">Iteratif</option>
+            <option value="rekursif">Rekursif</option>
+          </select>
+        </label>
+        <button id="btnCari">Cari</button>
+      </div>
+      <p id="hasilCariInfo" class="info"></p>
+      <div class="scroll"><table id="tabelCari"></table></div>
+    </section>
+
+    <!-- 3. PENGUJIAN RUNNING TIME -->
+    <section class="card">
+      <h2>3. Pengujian Running Time</h2>
+      <div class="row">
+        <fieldset>
+          <legend>Algoritma</legend>
+          <label class="inline"><input type="checkbox" id="pakaiIteratif" checked> Iteratif</label>
+          <label class="inline"><input type="checkbox" id="pakaiRekursif" checked> Rekursif</label>
+        </fieldset>
+        <label>Skenario
+          <select id="skenario">
+            <option value="terburuk">Terburuk (rating tidak ada)</option>
+            <option value="terbaik">Terbaik (rating di tengah)</option>
+            <option value="acak">Acak</option>
+          </select>
+        </label>
+        <label>Pengulangan per ukuran
+          <input type="number" id="pengulangan" value="200000" min="1000" step="10000">
+        </label>
+      </div>
+      <label class="block">Ukuran input (n), pisahkan dengan koma
+        <input type="text" id="ukuranInput" value="1, 10, 20, 50, 100, 500, 1000, 2000, 5000, 10000">
+      </label>
+      <div class="row">
+        <button id="btnUji">Jalankan Pengujian</button>
+        <button id="btnCsv" class="sekunder" disabled>Unduh Tabel (CSV)</button>
+        <button id="btnPng" class="sekunder" disabled>Unduh Grafik (PNG)</button>
+      </div>
+      <p id="status" class="info"></p>
+    </section>
+
+    <!-- 4. TABEL HASIL -->
+    <section class="card">
+      <h2>4. Tabel Perbandingan Running Time</h2>
+      <div class="scroll"><table id="tabelHasil"></table></div>
+    </section>
+
+    <!-- 5. GRAFIK -->
+    <section class="card">
+      <h2>5. Grafik Running Time</h2>
+      <label class="inline"><input type="checkbox" id="skalaLog" checked> Sumbu x skala logaritmik</label>
+      <canvas id="grafik" width="900" height="420"></canvas>
+    </section>
+  </main>
+
+  <script src="binary_search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
